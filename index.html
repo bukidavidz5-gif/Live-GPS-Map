@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FreeChat LIVE GPS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Felső fejléc -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">💬</span>
+        <div>
+          <div class="brand-title">FreeChat LIVE GPS</div>
+          <div id="gpsStatusText" class="status-pill active">● Pozíció megosztása AKTÍV</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <select id="radiusSelect" title="Radar hatósugár">
+          <option value="2000">2 km</option>
+          <option value="5000" selected>5 km</option>
+          <option value="15000">15 km</option>
+          <option value="50000">50 km</option>
+        </select>
+        <button id="centerBtn" class="icon-btn" title="Saját pozícióra">⌖</button>
+      </div>
+    </header>
+
+    <!-- Közeli felhasználók számláló -->
+    <div id="nearbyBadge" class="nearby-badge">
+      🚗 <strong id="nearbyCount">0</strong> aktív felhasználó a radarban
+    </div>
+
+    <!-- Térkép -->
+    <main id="map"></main>
+
+    <!-- Alsó vezérlő és üzenet panel -->
+    <section class="bottom-panel">
+      <div class="visibility-row">
+        <div class="vis-buttons">
+          <button id="publicModeBtn" class="mode-btn active">● Nyilvános (Aktív)</button>
+          <button id="ghostModeBtn" class="mode-btn">👻 Szellem mód</button>
+        </div>
+        <div class="speed-box">
+          <span id="speedValue">0</span> <small>km/h</small>
+        </div>
+      </div>
+
+      <!-- Közeli mozgók listája -->
+      <div id="nearbyStrip" class="nearby-strip"></div>
+
+      <!-- Gyors chat / üzenetküldés -->
+      <div class="chat-box">
+        <div id="chatLog" class="chat-log">
+          <div class="chat-msg">
+            <strong>Rendszer:</strong> Kapcsold be a helymeghatározást a térképen. Ha elutasítod, szimulált közeli pontokkal is tesztelheted!
+          </div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="nickInput" type="text" maxlength="18" value="Te" placeholder="Neved" aria-label="Becenév" />
+          <input id="msgInput" type="text" maxlength="160" placeholder="Üzenet a közelben lévőknek..." required />
+          <button type="submit" class="send-btn">Küld</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
